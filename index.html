@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="utf-8">
+    <title>Зимнее приглашение</title>
+    <meta name="claude:search"
+        content="Милое пастельное приглашение на зимнее свидание в рамке телефона с волнистой карточкой, котиками, полоской-сердечком и пошаговым опросником: дата, еда, занятие, место и своя идея. Русский, узбекский, английский, летящий Дед Мороз, снег, музыка, ответ уходит в Telegram.">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;700&family=Montserrat:wght@800&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg: #fdf3f9;
+            --ph: #fbeef7;
+            --fr: #f4cfdd;
+            --pk: #e55a86;
+            --pk2: #ef8fae;
+            --tx: #241a24;
+            --mu: #8a7f8c;
+            --md: #7a2347;
+            --gr: #d1cee0;
+            --bd: #efd0dc;
+            --pill: rgba(255, 255, 255, .85);
+            --pt: #7a2347;
+            --fl: rgba(105, 170, 235, .5);
+            box-sizing: border-box;
+            padding-top: env(safe-area-inset-top, 0px);
+            padding-bottom: env(safe-area-inset-bottom, 0px)
+        }
+
+        @media (prefers-color-scheme:dark) {
+            :root:not([data-theme="light"]) {
+                --bg: #150d26;
+                --ph: #251640;
+                --fr: #4a2b66;
+                --pill: rgba(255, 255, 255, .14);
+                --pt: #f3d4ea;
+                --fl: rgba(255, 255, 255, .75)
+            }
+        }
+
+        :root[data-theme="dark"] {
+            --bg: #150d26;
+            --ph: #251640;
+            --fr: #4a2b66;
+            --pill: rgba(255, 255, 255, .14);
+            --pt: #f3d4ea;
+            --fl: rgba(255, 255, 255, .75)
+        }
+
+        html {
+            scroll-padding-top: env(safe-area-inset-top, 0px);
+            -webkit-text-size-adjust: 100%
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: inherit
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            min-height: 100dvh;
+            display: grid;
+            place-items: center;
+            padding: 18px 12px;
+            font: 400 16px/1.45 Comfortaa, system-ui, -apple-system, Segoe UI, sans-serif;
+            color: var(--tx);
+            background-color: var(--bg);
+            overflow-x: hidden
+        }
+
+        .phone {
+            position: relative;
+            z-index: 2;
+            width: min(392px, 100%);
+            min-height: 700px;
+            min-height: min(790px, calc(100vh - 36px));
+            display: flex;
+            flex-direction: column;
+            border: 14px solid var(--fr);
+            border-radius: 54px;
+            background-color: var(--ph);
+            padding: 46px 6px 10px;
+            box-shadow: 0 30px 70px rgba(200, 90, 130, .25);
+            overflow: hidden
+        }
+
+        .notch {
+            position: absolute;
+            top: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 170px;
+            height: 38px;
+            border-radius: 30px;
+            background: var(--fr)
+        }
+
+        .notch i {
+            position: absolute;
+            right: 13px;
+            top: 12px;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: rgba(0, 0, 0, .25)
+        }
+
+        .tb {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 12px
+        }
+
+        .lg {
+            display: flex;
+            gap: 6px
+        }
+
+        .lg button,
+        #mu {
+            border: 0;
+            background: var(--pill);
+            color: var(--pt);
+            font: 700 12px Comfortaa, sans-serif;
+            border-radius: 99px;
+            padding: 6px 11px;
+            cursor: pointer
+        }
+
+        .lg button.on {
+            background: var(--pk);
+            color: #fff
+        }
+
+        #mu {
+            display: none;
+            font-size: 15px
+        }
+
+        .bar {
+            position: relative;
+            height: 13px;
+            border-radius: 9px;
+            margin: 22px 26px 18px;
+            border: 1px solid var(--fr);
+            background: repeating-linear-gradient(135deg, #f9dbe6 0 6px, #fdeef4 6px 12px)
+        }
+
+        .bar b {
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            border-radius: 9px;
+            background: var(--pk);
+            transition: width .6s cubic-bezier(.3, 1.3, .5, 1)
+        }
+
+        .bar span {
+            position: absolute;
+            top: 50%;
+            left: 0;
+            transform: translate(-50%, -52%);
+            font-size: 40px;
+            line-height: 1;
+            color: var(--pk);
+            transition: left .6s cubic-bezier(.3, 1.3, .5, 1);
+            animation: hb 1.4s ease-in-out infinite
+        }
+
+        @keyframes hb {
+            50% {
+                transform: translate(-50%, -52%) scale(1.15)
+            }
+        }
+
+        .cw {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            filter: drop-shadow(0 12px 18px rgba(214, 90, 130, .22));
+            padding: 4px 0 8px
+        }
+
+        .card {
+            width: 100%;
+            background: #fff;
+            clip-path: url(#wv);
+            padding: 50px 30px 48px;
+            text-align: center;
+            color: var(--tx);
+            animation: pop .8s cubic-bezier(.2, .9, .3, 1.15) both
+        }
+
+        .s {
+            animation: pop .5s cubic-bezier(.2, .9, .3, 1.1) both
+        }
+
+        @keyframes pop {
+            from {
+                opacity: 0;
+                transform: translateY(20px) scale(.97)
+            }
+        }
+
+        h2 {
+            font: 800 clamp(1.3rem, 5.4vw, 1.6rem)/1.2 Montserrat, Comfortaa, sans-serif;
+            letter-spacing: -.02em;
+            margin: .4em 0 .3em;
+            color: #1f1a1f
+        }
+
+        p {
+            color: var(--mu);
+            margin: 0 0 1.1em;
+            font-size: .95rem
+        }
+
+        .pic svg {
+            width: min(240px, 92%);
+            height: auto;
+            animation: fl 4s ease-in-out infinite
+        }
+
+        @keyframes fl {
+            50% {
+                transform: translateY(-6px)
+            }
+        }
+
+        .b {
+            display: block;
+            width: 100%;
+            border: 0;
+            cursor: pointer;
+            font: 700 1.05rem Comfortaa, sans-serif;
+            padding: 19px;
+            border-radius: 99px;
+            color: #fff;
+            background: linear-gradient(180deg, var(--pk2), var(--pk));
+            margin-top: 12px;
+            transition: transform .2s, opacity .2s;
+            text-decoration: none;
+            text-align: center
+        }
+
+        .b:hover {
+            transform: scale(1.02)
+        }
+
+        .b:disabled {
+            opacity: .5;
+            cursor: not-allowed;
+            transform: none
+        }
+
+        .b.g {
+            background: var(--gr);
+            color: #5b5870
+        }
+
+        .pulse {
+            animation: pl 1.8s infinite
+        }
+
+        @keyframes pl {
+            0% {
+                box-shadow: 0 0 0 0 rgba(229, 90, 134, .5)
+            }
+
+            70% {
+                box-shadow: 0 0 0 14px rgba(229, 90, 134, 0)
+            }
+        }
+
+        #no {
+            transition: transform .25s
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px
+        }
+
+        .opt {
+            border: 2px solid var(--bd);
+            background: #fff;
+            border-radius: 22px;
+            padding: 14px 6px 12px;
+            font: 400 1rem Comfortaa, sans-serif;
+            color: #2a1f2a;
+            cursor: pointer;
+            transition: transform .2s, border-color .2s, background .2s
+        }
+
+        .opt i {
+            display: block;
+            font-style: normal;
+            font-size: 38px;
+            line-height: 1.3
+        }
+
+        .opt:hover {
+            transform: translateY(-2px)
+        }
+
+        .opt.on {
+            border-color: var(--pk);
+            background: #fff0f5;
+            transform: scale(1.04)
+        }
+
+        input {
+            width: 100%;
+            font: inherit;
+            font-size: 1rem;
+            border: 2px solid var(--bd);
+            border-radius: 99px;
+            padding: 13px 18px;
+            color: #2a1f2a;
+            background: #fff;
+            margin-top: 12px;
+            color-scheme: light
+        }
+
+        label {
+            display: block;
+            text-align: left;
+            color: var(--md);
+            font-size: 1.05rem;
+            margin: 12px 0 0 2px
+        }
+
+        .bk {
+            background: none;
+            border: 0;
+            color: var(--mu);
+            font: inherit;
+            font-size: .9rem;
+            cursor: pointer;
+            margin-top: 10px
+        }
+
+        .sum {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            text-align: left;
+            padding: 9px 0;
+            border-bottom: 1px dashed var(--bd);
+            font-size: .92rem
+        }
+
+        .sum span {
+            text-align: right;
+            color: var(--mu)
+        }
+
+        #snow {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 3
+        }
+
+        .santa {
+            position: fixed;
+            top: 6%;
+            left: 0;
+            width: clamp(120px, 24vw, 190px);
+            z-index: 4;
+            pointer-events: none;
+            animation: fly 20s linear infinite
+        }
+
+        .santa svg {
+            display: block;
+            width: 100%;
+            animation: bob 2.4s ease-in-out infinite;
+            filter: drop-shadow(0 4px 6px rgba(120, 60, 90, .25))
+        }
+
+        @keyframes fly {
+            from {
+                transform: translateX(-240px)
+            }
+
+            to {
+                transform: translateX(100vw)
+            }
+        }
+
+        @keyframes bob {
+            50% {
+                transform: translateY(-14px) rotate(-3deg)
+            }
+        }
+
+        @media (max-width:520px) {
+            body {
+                padding: 0
+            }
+
+            .phone {
+                width: 100%;
+                border: 0;
+                border-radius: 0;
+                box-shadow: none;
+                min-height: 100vh;
+                min-height: 100dvh;
+                padding-top: 14px
+            }
+
+            .notch {
+                display: none
+            }
+
+            .card {
+                padding: 46px 26px 44px
+            }
+        }
+
+        @media (prefers-reduced-motion:reduce) {
+            * {
+                animation-duration: .01ms !important
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <clipPath id="wv" clipPathUnits="objectBoundingBox">
+            <path id="wvp" />
+        </clipPath>
+    </svg>
+    <div class="phone">
+        <div class="notch"><i></i></div>
+        <div class="tb">
+            <div class="lg" id="lg"><button data-l="ru">RU</button><button data-l="uz">UZ</button><button
+                    data-l="en">EN</button></div><button id="mu" title="Music">🔊</button>
+        </div>
+        <div class="bar"><b id="fill"></b><span id="ht">♥</span></div>
+        <div class="cw">
+            <main class="card" id="card"></main>
+        </div>
+    </div>
+    <canvas id="snow"></canvas>
+    <div class="santa" aria-hidden="true"><svg viewBox="0 0 190 75">
+            <defs>
+                <g id="r">
+                    <ellipse cx="22" cy="40" rx="15" ry="8" fill="#8a5a2b" />
+                    <path d="M34 36l8-10" stroke="#8a5a2b" stroke-width="6" stroke-linecap="round" />
+                    <circle cx="45" cy="25" r="6.5" fill="#9b6a38" />
+                    <path d="M43 20l-3-9m3 4l-5-1m10 2l3-9m-3 4l5-1" stroke="#d9b27c" stroke-width="2" fill="none"
+                        stroke-linecap="round" />
+                    <path d="M12 46l-3 12M18 47l-1 12M27 47l2 12M33 45l4 11" stroke="#6b4423" stroke-width="3"
+                        stroke-linecap="round" />
+                </g>
+            </defs>
+            <path d="M60 44Q90 50 112 42T150 42" stroke="#ffd36b" stroke-width="1.5" fill="none" />
+            <path d="M2 38h66q8 0 5 9-6 14-26 14H14Q0 60 2 38z" fill="#d6283f" />
+            <path d="M0 66q40 8 76 0q8-3 8-10" stroke="#ffd36b" stroke-width="3" fill="none" stroke-linecap="round" />
+            <circle cx="8" cy="36" r="9" fill="#8a5a2b" />
+            <circle cx="30" cy="32" r="13" fill="#e6222f" />
+            <circle cx="30" cy="26" r="6" fill="#ffd9b8" />
+            <path d="M24 28q6 12 12 0z" fill="#fff" />
+            <path d="M23 22q7-16 17-6l-3 7z" fill="#e6222f" />
+            <rect x="23" y="21" width="14" height="4" rx="2" fill="#fff" />
+            <circle cx="40" cy="16" r="3" fill="#fff" />
+            <use href="#r" x="85" />
+            <use href="#r" x="125" y="2" />
+            <circle cx="176" cy="29" r="3.2" fill="#ff2d2d">
+                <animate attributeName="opacity" values="1;.4;1" dur="1s" repeatCount="indefinite" />
+            </circle>
+        </svg></div>
+    <script>
+        /* ===== НАСТРОЙКИ: меняй здесь ===== */
+        const CFG = {
+            tg: '',                    // твой Telegram-username без @, например 'ivan_petrov'. Пусто = она выберет чат сама
+            names: { wife: '', girl: '' },  // имя добавится к обращению, например {wife:'Дилноза',girl:'Мадина'}
+            lang: ''                   // 'ru' | 'uz' | 'en' ; пусто = язык телефона
+        };
+        /* Ссылки: добавь к адресу #wife или #girlfriend, а язык через дефис: #wife-uz, #girlfriend-en */
+        /* ===== ТЕКСТЫ (можно править) ===== */
+        const T = {
+            ru: { q: 'ты пойдёшь со мной на зимнее свидание?', qp: 'обещаю тепло, снег и море улыбок', y: 'Да', n: ['Нет', 'Эмм…', 'Не поймаешь 😄', 'Ещё попытка?', 'Почти…', 'Ладно, да! 😄'], c: 'подожди, ты действительно сказала да?', cp: 'Я был готов, что скажешь «нет» ахах', cy: 'Да Да дА', dt: 'и так… когда ты свободна?', dl: 'Дата', tl: 'Время', pd: 'Выбери дату ❤️', nt: 'Пожелание или идея (необязательно)', ft: 'что ты хочешь?', fp: 'Выбери, что тебе в кайф', fl: [['🍕', 'Пицца'], ['🍱', 'Суши'], ['🍔', 'Бургер'], ['🍝', 'Паста'], ['🍛', 'Плов'], ['🍜', 'Рамен']], at: 'чем займёмся?', ap: 'Выбери, что хочется', al: [['🚶', 'Прогулка'], ['⛸️', 'Каток'], ['🎤', 'Караоке'], ['🎬', 'Кино'], ['⛄', 'Снеговик'], ['🔐', 'Квест']], pt: 'куда пойдём?', pp: 'Выбери место', pl: [['🌳', 'Парк'], ['☕', 'Кафе'], ['🌇', 'Крыша'], ['🖼️', 'Музей'], ['🏔️', 'Горы'], ['🏠', 'Дома']], own: '✍️ Или напиши свою идею…', nx: 'Дальше ❤️', bk: 'назад', dh: 'ура! свидание назначено', dp: 'Ты сделала меня самым счастливым. Я уже считаю дни!', l: ['🗓 Когда', '🍽 Что хочу', '✨ Чем займёмся', '📍 Куда'], snd: 'Отправить ответ в Telegram 💌', hint: 'Откроется Telegram с готовым ответом. Если текста там нет, он уже скопирован: просто вставь ❤️', m: 'Да, я иду с тобой на зимнее свидание ❄️💖', mo: ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'], wd: ['воскресенье', 'понедельник', 'вторник', 'среда', 'четверг', 'пятница', 'суббота'], pr: { wife: ['Моя любимая жена', 'Твой муж'], girl: ['Моя любимая', 'Твой любимый'] } },
+            uz: { q: 'men bilan qishki uchrashuvga borasanmi?', qp: 'iliqlik, qor va tabassumlar va’da qilaman', y: 'Ha', n: ['Yo‘q', 'Hmm…', 'Tutolmaysan 😄', 'Yana urinib ko‘r?', 'Deyarli…', 'Mayli, ha! 😄'], c: 'to‘xta, rostdan ham ha dedingmi?', cp: 'Men “yo‘q” deysan deb tayyor edim, ahah', cy: 'Ha Ha hA', dt: 'xo‘sh… qachon bo‘shsan?', dl: 'Sana', tl: 'Vaqt', pd: 'Sanani tanla ❤️', nt: 'Istak yoki g‘oya (ixtiyoriy)', ft: 'nima yeging keladi?', fp: 'Yoqqanini tanla', fl: [['🍕', 'Pitsa'], ['🍱', 'Sushi'], ['🍔', 'Burger'], ['🍝', 'Pasta'], ['🍛', 'Osh'], ['🍜', 'Ramen']], at: 'nima qilamiz?', ap: 'Xohlaganingni tanla', al: [['🚶', 'Sayr'], ['⛸️', 'Konki'], ['🎤', 'Karaoke'], ['🎬', 'Kino'], ['⛄', 'Qorbobo'], ['🔐', 'Kvest']], pt: 'qayerga boramiz?', pp: 'Joyni tanla', pl: [['🌳', 'Park'], ['☕', 'Kafe'], ['🌇', 'Tom tepasi'], ['🖼️', 'Muzey'], ['🏔️', 'Tog‘lar'], ['🏠', 'Uyda']], own: '✍️ Yoki o‘z g‘oyangni yoz…', nx: 'Keyingi ❤️', bk: 'orqaga', dh: 'ura! uchrashuv belgilandi', dp: 'Sen meni eng baxtli qilding. Kunlarni sanayapman!', l: ['🗓 Qachon', '🍽 Nima yemoqchiman', '✨ Nima qilamiz', '📍 Qayerga'], snd: 'Javobni Telegram’da yuborish 💌', hint: 'Telegram tayyor javob bilan ochiladi. Matn chiqmasa, u allaqachon nusxalangan: shunchaki qo‘yib yubor ❤️', m: 'Ha, men sen bilan qishki uchrashuvga boraman ❄️💖', mo: ['yanvar', 'fevral', 'mart', 'aprel', 'may', 'iyun', 'iyul', 'avgust', 'sentabr', 'oktabr', 'noyabr', 'dekabr'], wd: ['yakshanba', 'dushanba', 'seshanba', 'chorshanba', 'payshanba', 'juma', 'shanba'], pr: { wife: ['Sevimli rafiqam', 'Sening erking'], girl: ['Sevgilim', 'Seni sevuvchi'] } },
+            en: { q: 'will you go on a winter date with me?', qp: 'I promise warmth, snow and lots of smiles', y: 'Yes', n: ['No', 'Umm…', 'Can’t catch me 😄', 'Try again?', 'Almost…', 'Okay, yes! 😄'], c: 'wait, did you really say yes?', cp: 'I was ready for a “no” haha', cy: 'Yes Yes yEs', dt: 'so… when are you free?', dl: 'Date', tl: 'Time', pd: 'Pick a date ❤️', nt: 'A wish or idea (optional)', ft: 'what are you in the mood for?', fp: 'Pick what you like', fl: [['🍕', 'Pizza'], ['🍱', 'Sushi'], ['🍔', 'Burger'], ['🍝', 'Pasta'], ['🍛', 'Plov'], ['🍜', 'Ramen']], at: 'what shall we do?', ap: 'Pick what sounds fun', al: [['🚶', 'Walk'], ['⛸️', 'Skating'], ['🎤', 'Karaoke'], ['🎬', 'Movies'], ['⛄', 'Snowman'], ['🔐', 'Escape room']], pt: 'where to?', pp: 'Pick a place', pl: [['🌳', 'Park'], ['☕', 'Café'], ['🌇', 'Rooftop'], ['🖼️', 'Museum'], ['🏔️', 'Mountains'], ['🏠', 'Home']], own: '✍️ Or write your own idea…', nx: 'Next ❤️', bk: 'back', dh: 'yay! it’s a date', dp: 'You made me the happiest. I’m counting the days!', l: ['🗓 When', '🍽 Food', '✨ Activity', '📍 Place'], snd: 'Send my answer in Telegram 💌', hint: 'Telegram will open with your answer ready. If the text isn’t there, it’s already copied: just paste it ❤️', m: 'Yes, I’d love to go on a winter date with you ❄️💖', mo: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'], wd: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], pr: { wife: ['My darling wife', 'Your husband'], girl: ['My love', 'Yours'] } }
+        };
+        /* ===== ЛОГИКА ===== */
+        const $ = s => document.querySelector(s), rnd = (a, b) => a + Math.random() * (b - a);
+        const HS = (location.hash || '').slice(1).toLowerCase().split('-');
+        const PR = HS.includes('wife') ? 'wife' : 'girl';
+        let L = ['ru', 'uz', 'en'].find(x => HS.includes(x)) || CFG.lang || (navigator.language || 'ru').slice(0, 2); if (!T[L]) L = 'ru';
+        let t = T[L];
+        const TO = () => t.pr[PR][0] + (CFG.names[PR] ? ', ' + CFG.names[PR] : ''), FR = () => t.pr[PR][1];
+        const A = { date: '', time: '19:00', note: '' }, S = { f: { s: [], o: '' }, a: { s: [], o: '' }, p: { s: [], o: '' } };
+        const KEYS = { 3: ['f', 'fl', 'ft', 'fp'], 4: ['a', 'al', 'at', 'ap'], 5: ['p', 'pl', 'pt', 'pp'] };
+        let step = 0, dodges = 0;
+        const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+        const fdate = () => { const d = new Date(A.date + 'T00:00'); return t.wd[d.getDay()] + ', ' + d.getDate() + ' ' + t.mo[d.getMonth()] + ', ' + A.time + (A.note.trim() ? ' (' + A.note.trim() + ')' : '') };
+        const lst = k => { const m = { f: 'fl', a: 'al', p: 'pl' }[k]; return S[k].s.map(i => t[m][i][1]).concat(S[k].o.trim() || []).join(', ') };
+        const msg = () => t.m + '\n' + t.l[0] + ': ' + fdate() + '\n' + t.l[1] + ': ' + lst('f') + '\n' + t.l[2] + ': ' + lst('a') + '\n' + t.l[3] + ': ' + lst('p');
+        const tgl = () => { const e = encodeURIComponent(msg()); return CFG.tg ? `https://t.me/${CFG.tg.replace('@', '')}?text=${e}` : `https://t.me/share/url?url=%20&text=${e}` };
+        /* котики */
+        const cat = (x, f, e, s) => `<g transform="translate(${x} 0)" stroke="#6b4a3a" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><ellipse cx="0" cy="106" rx="24" ry="22" fill="${f}"/><path d="M-30 44L-26 14L-8 30zM30 44L26 14L8 30z" fill="${f}"/><ellipse cx="0" cy="58" rx="34" ry="28" fill="${f}"/><path d="M-24 29L-22 22L-14 28zM24 29L22 22L14 28z" fill="#f6b8c6" stroke="none"/>${e ? '<path d="M-18 56q5-7 10 0M8 56q5-7 10 0" fill="none"/>' : '<circle cx="-12" cy="56" r="3.2" fill="#3a2a22" stroke="none"/><circle cx="12" cy="56" r="3.2" fill="#3a2a22" stroke="none"/>'}<circle cx="-22" cy="65" r="5" fill="#f9a3b8" stroke="none" opacity=".75"/><circle cx="22" cy="65" r="5" fill="#f9a3b8" stroke="none" opacity=".75"/><path d="M-4 65q4 4 8 0" fill="none"/>${s ? '<path d="M-6 32v8M0 30v9M6 32v8" stroke="#b8702f" fill="none"/>' : ''}</g>`;
+        const sv = x => `<div class="pic"><svg viewBox="0 0 240 130" aria-hidden="true">${x}</svg></div>`;
+        const PA = () => sv(cat(70, '#f0b36a', 0, 1) + cat(172, '#fff', 0) + '<text x="106" y="90" font-size="24">🌹</text>');
+        const PB = () => sv(cat(100, '#f2c58c', 1, 1) + cat(142, '#fff', 1) + '<text x="108" y="16" font-size="22">💕</text>');
+        const PC = () => sv(cat(76, '#aaa4aa', 0) + cat(164, '#fff', 0) + '<text x="108" y="18" font-size="20">❤️</text>');
+        const nx = l => `<button class="b" id="next" data-a="next">${l || t.nx}</button><button class="bk" data-a="back">← ${t.bk}</button>`;
+        const ch = () => { const [k, a, b, c] = KEYS[step], s = S[k]; return `<div class="s"><h2>${t[b]}</h2><p>${t[c]}</p><div class="grid">${t[a].map((o, i) => `<button class="opt ${s.s.includes(i) ? 'on' : ''}" data-a="tog" data-v="${i}"><i>${o[0]}</i>${o[1]}</button>`).join('')}</div><input id="own" placeholder="${t.own}" value="${esc(s.o)}">${nx()}</div>` };
+        const V = [
+            () => `<div class="s">${PA()}<h2>${t.q}</h2><p>${esc(TO())}, ${t.qp}</p><div style="min-height:140px"><button class="b pulse" data-a="yes">${t.y}</button><button class="b g" id="no" data-a="no">${t.n[0]}</button></div></div>`,
+            () => `<div class="s">${PB()}<h2>${t.c}</h2><p>${t.cp}</p><button class="b pulse" data-a="next">${t.cy}</button></div>`,
+            () => `<div class="s">${PC()}<h2>${t.dt}</h2><label>${t.dl}</label><input type="date" id="date" min="${new Date().toISOString().slice(0, 10)}" value="${A.date}"><label>${t.tl}</label><input type="time" id="time" value="${A.time}"><input id="note" placeholder="${t.nt}" value="${esc(A.note)}">${nx(t.pd)}</div>`,
+            ch, ch, ch,
+            () => `<div class="s">${PB()}<h2>${t.dh}</h2><p>${t.dp}</p><div>${[fdate(), lst('f'), lst('a'), lst('p')].map((v, i) => `<div class="sum"><b>${t.l[i]}</b><span>${esc(v || '—')}</span></div>`).join('')}</div><a class="b pulse" data-a="send" target="_blank" rel="noopener" href="${tgl()}">${t.snd}</a><p style="font-size:.85rem;margin:12px 0 0">${t.hint}</p><button class="bk" data-a="back">← ${t.bk}</button><p style="margin:12px 0 0">— ${esc(FR())} ❤️</p></div>`
+        ];
+        const ok = { 2: () => A.date && A.time, 3: () => S.f.s.length || S.f.o.trim(), 4: () => S.a.s.length || S.a.o.trim(), 5: () => S.p.s.length || S.p.o.trim() };
+        const card = $('#card');
+        function upd() { const n = $('#next'); if (!n || !ok[step]) return; const v = ok[step](); n.disabled = !v; if (step === 2) n.textContent = v ? t.nx : t.pd }
+        function show() { card.innerHTML = V[step](); upd(); document.title = document.title; const p = step / 6 * 100; $('#fill').style.width = p + '%'; $('#ht').style.left = p + '%' }
+        const act = {
+            yes() { music(true); burst(); step = 1; show() },
+            no() { if (dodges >= 5) act.yes() },
+            tog(b) { const s = S[KEYS[step][0]].s, v = +b.dataset.v, i = s.indexOf(v); i < 0 ? s.push(v) : s.splice(i, 1); b.classList.toggle('on'); upd() },
+            next() { step++; if (step === 2 || step === 6) burst(step === 6 ? 170 : 60); show() },
+            back() { step--; show() },
+            send() { try { navigator.clipboard.writeText(msg()) } catch (e) { } }
+        };
+        card.addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (b && act[b.dataset.a]) act[b.dataset.a](b) });
+        card.addEventListener('input', e => {
+            const i = e.target.id, v = e.target.value;
+            if (i === 'own') S[KEYS[step][0]].o = v;
+            if (i === 'date') A.date = v; if (i === 'time') A.time = v; if (i === 'note') A.note = v; upd()
+        });
+        card.addEventListener('pointerover', e => { const n = e.target.closest('#no'); if (!n || dodges >= 5) return; dodges++; n.style.transform = `translate(${rnd(-60, 60)}px,${rnd(-20, 20)}px)`; n.textContent = t.n[dodges] });
+        function setLang(l) { L = l; t = T[l]; document.documentElement.lang = l; document.querySelectorAll('#lg button').forEach(b => b.classList.toggle('on', b.dataset.l === l)); dodges = 0; show() }
+        $('#lg').addEventListener('click', e => { const b = e.target.closest('[data-l]'); if (b) setLang(b.dataset.l) });
+        /* волнистый край карточки */
+        (function () { let d = ''; const N = 220; for (let i = 0; i < N; i++) { const a = i / N * 6.2832, c = Math.cos(a), s = Math.sin(a), r = (1 + .03 * Math.sin(15 * a)) * .97; d += (i ? 'L' : 'M') + (.5 + .5 * Math.sign(c) * Math.pow(Math.abs(c), .34) * r).toFixed(4) + ' ' + (.5 + .5 * Math.sign(s) * Math.pow(Math.abs(s), .34) * r).toFixed(4) } $('#wvp').setAttribute('d', d + 'Z') })();
+        /* снег-пузырьки и конфетти */
+        const cv = $('#snow'), cx = cv.getContext('2d'); let W, H, F = [], C = [], FL = 'rgba(105,170,235,.5)';
+        function size() { W = cv.width = innerWidth; H = cv.height = innerHeight; FL = getComputedStyle(document.documentElement).getPropertyValue('--fl') || FL; const n = matchMedia('(prefers-reduced-motion:reduce)').matches ? 15 : Math.min(55, W / 14); F = Array.from({ length: n }, () => ({ x: rnd(0, W), y: rnd(0, H), r: rnd(2, 8), s: rnd(.3, 1), p: rnd(0, 6) })) }
+        function burst(n) { const col = ['#e55a86', '#ffd36b', '#8ccfff', '#ffffff', '#b79bff']; for (let i = 0; i < n; i++) { const a = rnd(0, 6.28), v = rnd(3, 10); C.push({ x: W / 2, y: H / 2, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 4, w: rnd(4, 9), c: col[i % 5], l: 1 }) } }
+        let tm = 0; function loop() {
+            tm += .015; cx.clearRect(0, 0, W, H); cx.fillStyle = FL;
+            for (const f of F) { f.y += f.s; f.x += Math.sin(tm + f.p) * .5; if (f.y > H + 10) { f.y = -10; f.x = rnd(0, W) } cx.beginPath(); cx.arc(f.x, f.y, f.r, 0, 6.3); cx.fill() }
+            C = C.filter(p => p.l > 0); for (const p of C) { p.x += p.vx; p.y += p.vy; p.vy += .25; p.vx *= .99; p.l -= .011; cx.globalAlpha = Math.max(p.l, 0); cx.fillStyle = p.c; cx.fillRect(p.x, p.y, p.w, p.w * .6) } cx.globalAlpha = 1; requestAnimationFrame(loop)
+        }
+        addEventListener('resize', size); size(); loop();
+        /* музыка: Jingle Bells (общественное достояние), бодрая аранжировка: мелодия + бас + бубенцы */
+        const MEL = [[64, 1], [64, 1], [64, 2], [64, 1], [64, 1], [64, 2], [64, 1], [67, 1], [60, 1.5], [62, .5], [64, 4], [65, 1], [65, 1], [65, 1.5], [65, .5], [65, 1], [64, 1], [64, 1], [64, .5], [64, .5], [64, 1], [62, 1], [62, 1], [64, 1], [62, 2], [67, 2], [64, 1], [64, 1], [64, 2], [64, 1], [64, 1], [64, 2], [64, 1], [67, 1], [60, 1.5], [62, .5], [64, 4], [65, 1], [65, 1], [65, 1.5], [65, .5], [65, 1], [64, 1], [64, 1], [67, 1], [67, 1], [65, 1], [62, 1], [60, 4]];
+        const BS = 'CCCCFFCGCCCCFFGC', R = { C: 36, F: 41, G: 43 }, B = .26;
+        let ac, master, cur, nb, loopT, playing = false;
+        const fq = m => 440 * 2 ** ((m - 69) / 12);
+        function tone(m, t0, d) { [[1, 1], [2, .3], [3, .12], [4.2, .07]].forEach(([k, a]) => { const o = ac.createOscillator(), v = ac.createGain(); o.frequency.value = fq(m + 12) * k; v.gain.setValueAtTime(0, t0); v.gain.linearRampToValueAtTime(a * .45, t0 + .008); v.gain.exponentialRampToValueAtTime(.0001, t0 + d + .45); o.connect(v); v.connect(cur); o.start(t0); o.stop(t0 + d + .5) }) }
+        function bs(m, t0) { const o = ac.createOscillator(), v = ac.createGain(); o.type = 'triangle'; o.frequency.value = fq(m); v.gain.setValueAtTime(0, t0); v.gain.linearRampToValueAtTime(.5, t0 + .01); v.gain.exponentialRampToValueAtTime(.001, t0 + B * 1.8); o.connect(v); v.connect(cur); o.start(t0); o.stop(t0 + B * 2) }
+        function bell(t0, a) { const s = ac.createBufferSource(), f = ac.createBiquadFilter(), v = ac.createGain(); s.buffer = nb; f.type = 'highpass'; f.frequency.value = 6500; v.gain.setValueAtTime(a, t0); v.gain.exponentialRampToValueAtTime(.001, t0 + .06); s.connect(f); f.connect(v); v.connect(cur); s.start(t0); s.stop(t0 + .08) }
+        function sched() {
+            if (!playing) return; cur = ac.createGain(); cur.connect(master); const s = ac.currentTime + .1; let t0 = s;
+            MEL.forEach(([m, b]) => { tone(m, t0, b * B); t0 += b * B });
+            for (let i = 0; i < 16; i++) { const r = R[BS[i]], b0 = s + i * 4 * B; bs(r, b0); bs(r + 7, b0 + 2 * B) }
+            for (let k = 0; k < 128; k++)bell(s + k * B / 2, k % 2 ? .18 : .4);
+            loopT = setTimeout(sched, (t0 - ac.currentTime + .6) * 1000)
+        }
+        function music(on) {
+            try {
+                if (on) { if (!ac) { ac = new (window.AudioContext || window.webkitAudioContext)(); master = ac.createGain(); master.gain.value = .2; master.connect(ac.destination); nb = ac.createBuffer(1, Math.floor(ac.sampleRate * .1), ac.sampleRate); const d = nb.getChannelData(0); for (let i = 0; i < d.length; i++)d[i] = Math.random() * 2 - 1 } ac.resume(); if (!playing) { playing = true; sched() } } else { playing = false; clearTimeout(loopT); if (cur) cur.disconnect() }
+                $('#mu').style.display = 'block'; $('#mu').textContent = on ? '🔊' : '🔇'
+            } catch (e) { }
+        }
+        $('#mu').onclick = () => music(!playing);
+        setLang(L);
+    </script>
+</body>
+
+</html>
